@@ -1,0 +1,21 @@
+# Never commit backups or anything restored from them.
+*.age
+*.gpg
+*.tar
+*.tar.gz
+*.tar.xz
+restored/
+.restore-partial.*
+
+# Never commit keys.
+*.key
+*identity*.txt
+
+# Editor / OS noise.
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# NOTE: bin/ and vw-key/vendor/ are deliberately NOT ignored:
+# the repo must work offline with no build step.
