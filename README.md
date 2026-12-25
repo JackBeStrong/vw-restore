@@ -23,7 +23,33 @@ so even full control of the server can't open a backup. To restore, the same
 password produces the same private key again. The private key is never stored
 anywhere.
 
-## Restore (Linux or macOS)
+## Disaster restore: a working Vaultwarden on the Orange Pi
+
+On a Linux PC on the home network, with SSH key access to the Pi:
+
+```
+bash restore-to-pi.sh --test     # optional rehearsal; the live Vaultwarden isn't touched
+bash restore-to-pi.sh            # real restore
+```
+
+It takes the newest `*_backup.tar.xz.age` from the NAS through the Pi's mount,
+or you pass a file (for example one downloaded from Dropbox) as the last
+argument. You type the master password (decrypting happens on the PC, in RAM)
+and the Pi's sudo password. In real mode you also type `RESTORE`. It stops the
+`vaultwarden` container, keeps the old data as
+`/home/jack/vw-data.before-restore-<time>` (never deleted), installs the
+restored data and starts Vaultwarden on port 8083.
+
+`--test` starts a second instance on the Pi at `127.0.0.1:8090`, using HTTPS
+with a throwaway certificate and a test copy of `config.json` pointed at
+`https://localhost:8090`. Check it with
+`ssh -L 8090:127.0.0.1:8090 <pi>`, then open `https://localhost:8090`.
+Remove it with `bash restore-to-pi.sh --cleanup-test`.
+
+Only Vaultwarden's data is restored. nginx, the TLS certificate and fail2ban
+are set up separately.
+
+## Restore to a folder (Linux or macOS)
 
 1. Get this repository, either with
    `git clone https://github.com/JackBeStrong/vw-restore.git` or by using
