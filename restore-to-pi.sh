@@ -28,7 +28,7 @@ set -euo pipefail
 umask 077
 
 HOST=jack@192.168.1.198
-NAS_DIR=/mnt/nas/datastore/GoogleDrive/bitwarden-backup
+NAS_DIR=/mnt/nas/bitwarden-backup
 MODE=real
 FILE=
 

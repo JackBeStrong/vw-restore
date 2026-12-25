@@ -55,7 +55,7 @@ are set up separately.
    `git clone https://github.com/JackBeStrong/vw-restore.git` or by using
    GitHub's "Download ZIP".
 2. Get a backup file, named `YYYY-MM-DD-HHMMSS_backup.tar.xz.age`. Copies are
-   on the NAS (`datastore/GoogleDrive/bitwarden-backup/`) and in Dropbox.
+   on the NAS (`datastore/backup/bitwarden-backup/`) and in Dropbox.
 3. Run:
 
    ```
